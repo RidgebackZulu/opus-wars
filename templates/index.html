@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OPUS WARS - Tactical Command</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+</head>
+<body>
+    <div class="main-container">
+        <!-- Top HUD -->
+        <div class="top-hud">
+            <div class="hud-section">
+                <div class="hud-title">TACTICAL COMMAND</div>
+                <div class="hud-subtitle">TURN: <span id="turn-number">0</span></div>
+            </div>
+
+            <div class="hud-section resources">
+                <div class="resource-item">
+                    <span class="resource-label">FUNDS</span>
+                    <span class="resource-value" id="money">$0</span>
+                </div>
+                <div class="resource-item">
+                    <span class="resource-label">INCOME</span>
+                    <span class="resource-value" id="income">$0/turn</span>
+                </div>
+            </div>
+
+            <div class="hud-section">
+                <button class="btn btn-primary" id="end-turn-btn">END TURN</button>
+                <button class="btn btn-secondary" id="new-game-btn">NEW GAME</button>
+            </div>
+        </div>
+
+        <!-- Main game area -->
+        <div class="game-area">
+            <!-- Left sidebar - Unit info -->
+            <div class="sidebar left-sidebar">
+                <div class="panel">
+                    <div class="panel-header">UNIT INFO</div>
+                    <div class="panel-content" id="unit-info">
+                        <div class="no-selection">Select a unit to view details</div>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-header">BUILD UNITS</div>
+                    <div class="panel-content build-menu">
+                        <button class="build-btn" data-unit="soldier">
+                            <span class="build-name">Soldier</span>
+                            <span class="build-cost">$100</span>
+                        </button>
+                        <button class="build-btn" data-unit="tank">
+                            <span class="build-name">Tank</span>
+                            <span class="build-cost">$500</span>
+                        </button>
+                        <button class="build-btn" data-unit="plane">
+                            <span class="build-name">Plane</span>
+                            <span class="build-cost">$800</span>
+                        </button>
+                        <button class="build-btn" data-unit="jeep">
+                            <span class="build-name">Jeep</span>
+                            <span class="build-cost">$150</span>
+                        </button>
+                        <button class="build-btn" data-unit="anti_air">
+                            <span class="build-name">Anti-Air</span>
+                            <span class="build-cost">$400</span>
+                        </button>
+                        <button class="build-btn" data-unit="artillery">
+                            <span class="build-name">Artillery</span>
+                            <span class="build-cost">$600</span>
+                        </button>
+                        <button class="build-btn" data-unit="missile">
+                            <span class="build-name">Missile</span>
+                            <span class="build-cost">$1000</span>
+                        </button>
+                        <button class="build-btn" data-unit="anti_tank">
+                            <span class="build-name">Anti-Tank</span>
+                            <span class="build-cost">$350</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Map canvas -->
+            <div class="map-container">
+                <canvas id="game-canvas"></canvas>
+                <div class="map-controls">
+                    <button class="control-btn" id="isr-btn" title="ISR Surveillance ($200)">
+                        <span class="control-icon">📡</span> ISR
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right sidebar - Actions -->
+            <div class="sidebar right-sidebar">
+                <div class="panel">
+                    <div class="panel-header">BUILD BASE</div>
+                    <div class="panel-content build-menu">
+                        <button class="build-btn" data-building="barracks">
+                            <span class="build-name">Barracks</span>
+                            <span class="build-cost">$300</span>
+                        </button>
+                        <button class="build-btn" data-building="factory">
+                            <span class="build-name">Factory</span>
+                            <span class="build-cost">$500</span>
+                        </button>
+                        <button class="build-btn" data-building="airfield">
+                            <span class="build-name">Airfield</span>
+                            <span class="build-cost">$800</span>
+                        </button>
+                        <button class="build-btn" data-building="research_lab">
+                            <span class="build-name">Research</span>
+                            <span class="build-cost">$600</span>
+                        </button>
+                        <button class="build-btn" data-building="power_plant">
+                            <span class="build-name">Power Plant</span>
+                            <span class="build-cost">$400</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-header">ACTIONS</div>
+                    <div class="panel-content" id="actions-panel">
+                        <div class="action-info">
+                            <div class="action-item">
+                                <strong>MOVE</strong>
+                                <p>Click unit, then destination</p>
+                            </div>
+                            <div class="action-item">
+                                <strong>ATTACK</strong>
+                                <p>Right-click unit, select target</p>
+                            </div>
+                            <div class="action-item">
+                                <strong>BUILD</strong>
+                                <p>Select from menus, click location</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-header">COMBAT LOG</div>
+                    <div class="panel-content" id="combat-log">
+                        <div class="log-entry">Game initialized. Ready to begin.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Message overlay -->
+        <div class="message-overlay" id="message-overlay"></div>
+    </div>
+
+    <script src="{{ url_for('static', filename='game.js') }}"></script>
+</body>
+</html>
